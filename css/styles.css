@@ -1,17 +1,30 @@
 /* PeakClimb Toulouse - Feuille de style principale */
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
   background-color: #ffffff;
   color: #1f2937;
   line-height: 1.5;
+  padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+}
+
+img {
+  max-inline-size: 100%;
+  height: auto;
 }
 
 .page-shell {
-  width: 1120px;
-  margin: 0 auto;
-  padding: 0 20px;
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
 }
 
 /* En-tête et navigation */
@@ -22,9 +35,8 @@ body {
 }
 
 .header-inner {
-  width: 1120px;
-  margin: 0 auto;
-  padding: 0 20px;
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -38,24 +50,32 @@ body {
 }
 
 .main-nav {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 100;
+  background-color: #0f172a;
   display: flex;
+  justify-content: space-around;
   align-items: center;
   gap: 6px;
+  padding: 6px 8px max(6px, env(safe-area-inset-bottom, 0px));
 }
 
-.main-nav a {
+.main-nav a,
+.icon-btn {
   color: #e2e8f0;
   text-decoration: none;
-  font-size: 11px;
-  padding: 2px 5px;
-  height: 22px;
-  line-height: 18px;
+  font-size: 13px;
+  padding: 0 8px;
+  min-block-size: 48px;
+  min-inline-size: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .icon-btn {
-  width: 22px;
-  height: 22px;
-  font-size: 11px;
   padding: 0;
   border: 1px solid #475569;
   background: #1e293b;
@@ -63,18 +83,24 @@ body {
   cursor: pointer;
 }
 
+@media (width >= 48rem) {
+  html { scroll-padding-bottom: 0; }
+  body { padding-bottom: 0; }
+  .main-nav { position: static; padding: 0; }
+}
+
 /* Section Hero */
 .hero-section {
-  height: 100vh;
-  overflow: hidden;
+  min-block-size: 100dvh;
   background-color: #f8fafc;
   display: flex;
   align-items: center;
+  padding: 24px 0;
 }
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 32px;
   align-items: center;
 }
@@ -96,7 +122,7 @@ body {
 }
 
 .hero-copy h1 {
-  font-size: 46px;
+  font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.85rem);
   line-height: 1.1;
   margin: 16px 0;
 }
@@ -107,7 +133,8 @@ body {
 }
 
 .promo-strip {
-  width: 460px;
+  max-inline-size: 460px;
+  width: 100%;
   background-color: #ffedd5;
   color: #9a3412;
   padding: 10px 14px;
@@ -115,20 +142,21 @@ body {
   margin: 16px 0;
   font-size: 13px;
 }
-
 .hero-cta-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-top: 16px;
 }
-
 .btn-primary,
 .btn-outline {
-  display: inline-block;
-  font-size: 12px;
-  padding: 4px 10px;
-  height: 24px;
-  line-height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  padding: 0 14px;
+  min-block-size: 48px;
+  min-inline-size: 48px;
   text-decoration: none;
   border-radius: 4px;
   font-weight: 600;
@@ -153,29 +181,30 @@ body {
 .content-section {
   padding: 48px 0;
 }
-
 .alt-bg {
   background-color: #f3f4f6;
 }
-
 .muted-text {
   color: #a3a3a3;
   font-size: 14px;
 }
-
 .main-with-sidebar {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr;
   gap: 28px;
   align-items: start;
+}
+@media (width >= 60rem) {
+  .main-with-sidebar {
+    grid-template-columns: 1fr 260px;
+  }
 }
 
 .walls-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
-
 /* Cartes des secteurs */
 .wall-card {
   display: grid;
@@ -202,7 +231,6 @@ body {
   margin: 0 0 8px;
   font-size: 14px;
 }
-
 .wall-hover-info {
   opacity: 0;
   pointer-events: none;
@@ -231,7 +259,6 @@ body {
   padding: 12px;
   text-align: left;
 }
-
 .pricing-table th {
   background-color: #0f172a;
   color: #ffffff;
@@ -243,7 +270,6 @@ body {
   gap: 10px;
   margin-top: 16px;
 }
-
 .callback-form input {
   font-size: 12px;
   padding: 6px 8px;
