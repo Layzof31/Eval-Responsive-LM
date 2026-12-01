@@ -25,15 +25,15 @@
 ## 2. Preuves mesurées (Lighthouse Mobile & Smartphone réel)
 
 * **Scores Lighthouse Mobile AVANT :** Performance `71` / Accessibilité `89` / Bonnes Pratiques `96`![capture lighthouse-avant](captures/lighthouse-avant.png)
-* **Scores Lighthouse Mobile APRÈS (sur GitHub Pages) :** Performance `...` / Accessibilité `...` / Bonnes Pratiques `...` *(joindre capture si possible)*
-* **Test sur smartphone réel :** modèle + OS + navigateur + constat après déploiement
+* **Scores Lighthouse Mobile APRÈS (sur GitHub Pages) :** Performance `73` / Accessibilité `96` / Bonnes Pratiques `96` ![capture lighthouse-apres](captures/lighthouse-apres.png)
+* **Test sur smartphone réel :** Samsung s21 fe + Android + Chrome + site lisible sans zoom, plus de debordement a droite sur le tableau et menu acczssible en bas 
 
 ---
 
 ## 3. Deux arbitrages techniques justifiés (2 à 4 lignes chacun)
 
 ### Arbitrage 1 - Ergonomie mobile (navigation, tableau des tarifs ou formulaire)
-*(Expliquez votre choix et pourquoi il fonctionne mieux sur smartphone que les autres options)*
+*Sur mobile, j'ai placé le menu en bas avec `env(safe-area-inset-bottom)` pour cliquer facilement au pouce, puis il repasse en haut dès 768px. Pour les tarifs, j'ai gardé un tableau scrollable (`overflow-x: auto`) plutôt que des cartes afin de comparer facilement les prix.*
 
 ### Arbitrage 2 - Performance ou CSS avancé (images/CLS, `@container`, mode sombre ou PWA)
-*(Expliquez votre choix technique et l'impact concret mesuré)*
+*J'ai utilisé `@container` sur les cartes des secteurs pour qu'elles s'adaptent toutes seules à la largeur de leur colonne sans créer deux classes CSS. J'ai aussi affiché les horaires en permanence sur mobile*
